@@ -15,6 +15,41 @@
         <vm:MainWindowViewModel/>
     </Design.DataContext>
 
-    <TextBlock Text="{Binding Greeting}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    <StackPanel Margin="20" Spacing="20">
+        <Label Content="User profile"/>
+        <Border BorderBrush="Gray" BorderThickness="1">
+            <StackPanel>
+                <Label Content="Info:"/>
+                <Label Content="Name"/>
+                <TextBox HorizontalAlignment="Left" Width="300" Text="{Binding Name}"/>
+                <Label Content="Age"/>
+                <TextBox HorizontalAlignment="Left" Width="300" Text="{Binding Age}"/>
+                <Label Content="City"/>
+                <TextBox HorizontalAlignment="Left" Width="300" Text="{Binding City}"/>
+            </StackPanel>
+        </Border>
+        <Border BorderBrush="Gray" BorderThickness="1">
+            <StackPanel>
+                <Label Content="Buttons:"/>
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="Save" Command="{Binding SaveCommand}"/>
+                    <Button Content="Check" Command="{Binding CheckCommand}"/>
+                    <Button Content="Cancel" Command="{Binding CancelCommand}"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+        <Border BorderBrush="Gray" BorderThickness="1">
+            <StackPanel>
+                <Label Content="Errors panel:"/>
+                <TextBlock HorizontalAlignment="Left" Width="300" Text="{Binding ErrorText}"/>
+            </StackPanel>
+        </Border>
+        <Border BorderBrush="Gray" BorderThickness="1">
+            <StackPanel>
+                <Label Content="Status panel:"/>
+                <TextBlock HorizontalAlignment="Left" Width="300" Text="{Binding StatusText}"/>
+            </StackPanel>
+        </Border>
+    </StackPanel>
 
 </Window>
